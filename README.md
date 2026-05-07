@@ -2,7 +2,6 @@
 
 基于 **STM32F103C8T6** 的桌面电子日历，配备 128x64 OLED 屏幕显示、AHT20 温湿度传感器读数，并通过旋转编码器进行交互设置。
 
-![硬件概览](docs/hardware_overview.jpg)
 
 ---
 
@@ -148,17 +147,13 @@ make -j$(nproc)
 
 ### 烧录
 
-**方式一 — 一键脚本（Windows）：**
-
-双击 `下载这个例程.bat` 即可通过 SWD 烧录。
-
-**方式二 — OpenOCD：**
+**方式一 — OpenOCD：**
 
 ```bash
 openocd -f interface/stlink.cfg -f target/stm32f1x.cfg -c "program build/Calendar.hex verify reset exit"
 ```
 
-**方式三 — STM32_Programmer_CLI：**
+**方式二 — STM32_Programmer_CLI：**
 
 ```bash
 STM32_Programmer_CLI.exe -c port=SWD -w build/Calendar.hex -rst
